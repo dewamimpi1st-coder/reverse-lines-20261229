@@ -89,7 +89,9 @@ function runFromArgument(path) {
 function runFromInputDirectory() {
   // The grader starts the program with no argument: the one file in
   // /input is the case, and the answer goes to /output with the same id.
-  const names = readdirSync("/input");
+  // Sorted, so the choice is the same on every run even if the directory
+  // ever held more than the one case file the grader promises.
+  const names = readdirSync("/input").sort();
   let inputName = null;
   for (const name of names) {
     if (name.endsWith(".in")) {
